@@ -134,26 +134,26 @@
             OUTSOURCE OPERATION DOCUMENTS
           </h1>
           <p class="text-xs text-slate-500 font-medium">
-            No-Token GitHub Archive (Single-Page A4 Original Print)
+            No-JSON Multi-Device Photo Archive (Single-Page A4 Original Print)
           </p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <button onclick="reloadFromRepo(true)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-xs font-bold text-teal-800 transition">
-          <span id="repo-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span id="repo-status-text">Reload Repo</span>
+        <button onclick="fetchDocumentsFromCloud(true)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-xs font-bold text-teal-800 transition">
+          <span id="cloud-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="cloud-status-text">Refresh</span>
         </button>
 
         <div class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-xs font-bold text-slate-700">
           <span id="total-docs-badge">0 Photos</span>
         </div>
 
-        <button onclick="openPublishModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition shadow-sm">
+        <button onclick="openEndpointModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition shadow-sm">
           <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
           </svg>
-          Publish to GitHub (No Token)
+          Cloud URL
         </button>
       </div>
     </div>
@@ -190,7 +190,7 @@
             <h2 id="form-heading" class="text-base font-extrabold text-slate-900 uppercase tracking-wide">
               Upload Operation Photo
             </h2>
-            <p class="text-xs text-slate-500 mt-0.5">Save & click "Publish to GitHub (No Token)" to share on all PCs</p>
+            <p class="text-xs text-slate-500 mt-0.5">Saves directly without JSON file uploads</p>
           </div>
           <span id="edit-badge" class="hidden px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 text-xs font-bold">
             Editing Mode
@@ -374,7 +374,7 @@
       <div id="empty-state" class="hidden bg-white rounded-xl border border-slate-300 p-12 text-center">
         <h3 class="text-base font-bold text-slate-800">No Photos Found</h3>
         <p class="text-xs text-slate-500 max-w-md mx-auto mt-1 mb-4">
-          Upload a photo in Page 1, then click <strong>Publish to GitHub (No Token)</strong> to save <code class="font-mono-code">documents.json</code> in your repo.
+          Upload a photo in Page 1—it saves automatically without needing any JSON file upload.
         </p>
         <button onclick="switchPage('upload')" class="px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shadow-sm transition">
           Go to Upload Page
@@ -441,38 +441,30 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: NO-TOKEN GITHUB PUBLISH ==================== -->
-  <div id="publish-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl border border-slate-300 shadow-2xl max-w-xl w-full overflow-hidden">
+  <!-- ==================== MODAL: APPS SCRIPT CLOUD URL ==================== -->
+  <div id="endpoint-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-slate-300 shadow-2xl max-w-lg w-full overflow-hidden">
       <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
-        <h3 class="text-sm font-extrabold uppercase tracking-wide">Publish to GitHub (No Token Needed)</h3>
-        <button onclick="closePublishModal()" class="text-slate-400 hover:text-white">✕</button>
+        <h3 class="text-sm font-extrabold uppercase tracking-wide">Google Apps Script Cloud URL</h3>
+        <button onclick="closeEndpointModal()" class="text-slate-400 hover:text-white">✕</button>
       </div>
 
       <div class="p-5 space-y-4 text-xs">
-        <div class="bg-teal-50 border border-teal-200 rounded-xl p-3.5 text-teal-950 space-y-1">
-          <p class="font-bold">How to make your photos visible on EVERY PC/Mobile (Zero Token):</p>
-          <ol class="list-decimal list-inside space-y-1 text-teal-900">
-            <li>Click <strong>Download documents.json</strong> (or <strong>Copy JSON Code</strong>).</li>
-            <li>Open <code class="font-mono-code bg-white px-1 rounded">mdparvej237-bit/Outsource_Operation_Documents</code> on GitHub.</li>
-            <li>Upload/create <code class="font-mono-code bg-white px-1 rounded">documents.json</code> in the root folder and click <strong>Commit changes</strong>.</li>
-          </ol>
-        </div>
+        <p class="text-slate-600">
+          Paste your deployed Google Apps Script Web App URL (<code class="font-mono-code">https://script.google.com/macros/s/.../exec</code>). Once saved, no JSON file upload is ever needed.
+        </p>
 
-        <div class="flex flex-wrap gap-2">
-          <button onclick="downloadRepoJSON()" class="px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-bold transition">
-            Download documents.json
-          </button>
-          <button onclick="copyRepoJSONCode()" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold transition">
-            Copy JSON Code
-          </button>
-          <label class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-bold cursor-pointer">
-            Import .json File
-            <input type="file" accept=".json" class="hidden" onchange="importJSONFile(event)" />
-          </label>
-        </div>
+        <input type="url" id="endpoint-url-input" placeholder="https://script.google.com/macros/s/..."
+          class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-slate-50 font-mono-code" />
 
-        <textarea id="json-code-box" rows="6" readonly class="w-full p-3 rounded-lg border border-slate-300 bg-slate-50 font-mono-code text-[11px] text-slate-700"></textarea>
+        <div class="flex gap-2">
+          <button onclick="saveEndpointUrl()" class="flex-1 py-2.5 px-4 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-bold transition">
+            Save & Load Photos
+          </button>
+          <button onclick="closeEndpointModal()" class="px-4 py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold transition">
+            Close
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -484,12 +476,10 @@
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-lg border border-slate-700"></div>
 
   <script>
-    // ==================== NO-TOKEN INDEXEDDB + GITHUB DOCUMENTS.JSON LOADER ====================
-    const DB_NAME = 'OutsourceOperationDocsNoTokenDB_v18';
+    // ==================== NO-JSON CLOUD SYNC ENGINE ====================
+    const DB_NAME = 'OutsourceOperationDocsNoJsonDB_v19';
     const STORE_NAME = 'documents';
-    const GH_OWNER = 'mdparvej237-bit';
-    const GH_REPO = 'Outsource_Operation_Documents';
-    const GH_FILE_PATH = 'documents.json';
+    const ENDPOINT_KEY = 'outsource_op_docs_apps_script_url_v1';
 
     let db = null;
     let allDocuments = [];
@@ -498,10 +488,14 @@
     let modalOrientation = 'portrait';
     let activeModalDoc = null;
 
-    function setRepoStatus(text, ok = true) {
-      const el = document.getElementById('repo-status-text');
-      const dot = document.getElementById('repo-dot');
-      if (el) el.textContent = text;
+    function getEndpointUrl() {
+      return (localStorage.getItem(ENDPOINT_KEY) || '').trim();
+    }
+
+    function setCloudStatus(label, ok = true) {
+      const el = document.getElementById('cloud-status-text');
+      const dot = document.getElementById('cloud-dot');
+      if (el) el.textContent = label;
       if (dot) {
         dot.className = ok ? 'w-2 h-2 rounded-full bg-emerald-500' : 'w-2 h-2 rounded-full bg-amber-500';
       }
@@ -537,7 +531,7 @@
       });
     }
 
-    async function saveToLocalDB(docs) {
+    async function saveLocalList(docs) {
       const tx = db.transaction(STORE_NAME, 'readwrite');
       const store = tx.objectStore(STORE_NAME);
       store.clear();
@@ -554,44 +548,50 @@
       renderGallery();
     }
 
-    // Load documents.json directly from GitHub Pages / GitHub Repo (No Token Required)
-    async function reloadFromRepo(showMsg = false) {
-      setRepoStatus('Syncing...', true);
-
-      // 1. Same-origin documents.json on GitHub Pages
-      try {
-        const res = await fetch(`./${GH_FILE_PATH}?t=${Date.now()}`, { cache: 'no-store' });
-        if (res.ok) {
-          const parsed = await res.json();
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            await saveToLocalDB(parsed);
-            setRepoStatus('Repo Synced', true);
-            if (showMsg) showToast(`Loaded ${parsed.length} photos from GitHub`);
-            return true;
-          }
-        }
-      } catch {}
-
-      // 2. Raw GitHub URL fallback (main & master)
-      for (const branch of ['main', 'master']) {
-        try {
-          const rawUrl = `https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/${branch}/${GH_FILE_PATH}?t=${Date.now()}`;
-          const res = await fetch(rawUrl, { cache: 'no-store' });
-          if (res.ok) {
-            const parsed = await res.json();
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              await saveToLocalDB(parsed);
-              setRepoStatus('Repo Synced', true);
-              if (showMsg) showToast(`Loaded ${parsed.length} photos from GitHub`);
-              return true;
-            }
-          }
-        } catch {}
+    async function fetchDocumentsFromCloud(showMsg = false) {
+      const url = getEndpointUrl();
+      if (!url) {
+        setCloudStatus('Local Only', true);
+        if (showMsg) showToast('Showing local photos. Set Cloud URL to sync across PCs.');
+        return false;
       }
 
-      setRepoStatus('Local Ready', true);
-      if (showMsg) showToast('No documents.json in repo yet.');
+      setCloudStatus('Syncing...', true);
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('Network response error');
+        const data = await res.json();
+        if (data && Array.isArray(data.docs)) {
+          await saveLocalList(data.docs);
+          setCloudStatus('Cloud Synced', true);
+          if (showMsg) showToast(`Loaded ${data.docs.length} photos`);
+          return true;
+        }
+      } catch {
+        setCloudStatus('Offline / Retry', false);
+        if (showMsg) showToast('Could not reach Cloud URL');
+      }
       return false;
+    }
+
+    async function sendCloudAction(payload) {
+      const url = getEndpointUrl();
+      if (!url) return false;
+      try {
+        setCloudStatus('Saving...', true);
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        setCloudStatus('Cloud Synced', true);
+        return true;
+      } catch {
+        setCloudStatus('Retry', false);
+        return false;
+      }
     }
 
     // ==================== PAGE NAVIGATION ====================
@@ -622,7 +622,7 @@
         reader.onload = (e) => {
           const img = new Image();
           img.onload = () => {
-            const maxDim = 1350;
+            const maxDim = 1400;
             let w = img.width;
             let h = img.height;
             if (w > maxDim || h > maxDim) {
@@ -719,9 +719,16 @@
         : [doc, ...allDocuments];
 
       nextList.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-      await saveToLocalDB(nextList);
+      await saveLocalList(nextList);
       resetForm();
-      showToast('Saved! Click "Publish to GitHub (No Token)" to share on all PCs.');
+
+      const hasCloud = Boolean(getEndpointUrl());
+      if (hasCloud) {
+        await sendCloudAction({ action: 'upsert', doc });
+        showToast('Saved & synced to cloud! No JSON upload needed.');
+      } else {
+        showToast('Saved! Add Cloud URL to view on other devices without JSON.');
+      }
     }
 
     function resetForm() {
@@ -755,7 +762,10 @@
     async function deleteDocument(id) {
       if (!confirm('Delete this photo?')) return;
       const nextList = allDocuments.filter(d => d.id !== id);
-      await saveToLocalDB(nextList);
+      await saveLocalList(nextList);
+      if (getEndpointUrl()) {
+        await sendCloudAction({ action: 'delete', id });
+      }
       showToast('Deleted');
     }
 
@@ -962,55 +972,21 @@
       downloadOriginalPhoto('modal');
     }
 
-    // ==================== NO-TOKEN PUBLISH MODAL ====================
-    function openPublishModal() {
-      document.getElementById('json-code-box').value = JSON.stringify(allDocuments, null, 2);
-      document.getElementById('publish-modal').classList.remove('hidden');
+    // ==================== ENDPOINT MODAL ====================
+    function openEndpointModal() {
+      document.getElementById('endpoint-url-input').value = getEndpointUrl();
+      document.getElementById('endpoint-modal').classList.remove('hidden');
     }
 
-    function closePublishModal() {
-      document.getElementById('publish-modal').classList.add('hidden');
+    function closeEndpointModal() {
+      document.getElementById('endpoint-modal').classList.add('hidden');
     }
 
-    function downloadRepoJSON() {
-      const blob = new Blob([JSON.stringify(allDocuments, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = GH_FILE_PATH;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Downloaded documents.json');
-    }
-
-    async function copyRepoJSONCode() {
-      const code = JSON.stringify(allDocuments, null, 2);
-      try {
-        await navigator.clipboard.writeText(code);
-        showToast('JSON code copied! Paste into documents.json on GitHub.');
-      } catch {
-        document.getElementById('json-code-box').select();
-        document.execCommand('copy');
-        showToast('JSON code copied!');
-      }
-    }
-
-    function importJSONFile(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async (ev) => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (!Array.isArray(parsed)) throw new Error('Invalid');
-          await saveToLocalDB(parsed);
-          document.getElementById('json-code-box').value = JSON.stringify(allDocuments, null, 2);
-          showToast(`Loaded ${parsed.length} photos!`);
-        } catch {
-          showToast('Invalid JSON file');
-        }
-      };
-      reader.readAsText(file);
+    async function saveEndpointUrl() {
+      const u = document.getElementById('endpoint-url-input').value.trim();
+      localStorage.setItem(ENDPOINT_KEY, u);
+      closeEndpointModal();
+      await fetchDocumentsFromCloud(true);
     }
 
     // ==================== HELPERS ====================
@@ -1035,7 +1011,7 @@
     window.addEventListener('DOMContentLoaded', async () => {
       await initDB();
       await loadLocalDocuments();
-      await reloadFromRepo(false);
+      await fetchDocumentsFromCloud(false);
     });
   </script>
 </body>
