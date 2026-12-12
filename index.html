@@ -33,7 +33,6 @@
     ::-webkit-scrollbar-track { background: #E2E8F0; }
     ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 999px; }
 
-    /* Pure Original Photo A4 Sheet Styling */
     .a4-sheet-wrapper {
       background: #E2E8F0;
       border: 1px solid #CBD5E1;
@@ -130,16 +129,16 @@
             OUTSOURCE OPERATION DOCUMENTS
           </h1>
           <p class="text-xs text-slate-500 font-medium">
-            Instant 1-Second Multi-Device Buyer, Style & Operation Photo Archive
+            Multi-Device Buyer, Style & Operation Photo Archive
           </p>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-50 border border-teal-200 text-xs font-bold text-teal-800">
+        <button onclick="forceSyncNow()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-xs font-bold text-teal-800 transition">
           <span id="live-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           <span id="sync-status-text">Live 1s</span>
-        </div>
+        </button>
 
         <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-xs font-semibold text-slate-700">
           <span id="total-docs-badge">0 Photos</span>
@@ -180,14 +179,13 @@
     <!-- ==================== PAGE 1: UPLOAD STUDIO ==================== -->
     <section id="page-upload" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       
-      <!-- Left Column: Input Form -->
       <div class="lg:col-span-5 bg-white rounded-xl border border-slate-300 shadow-sm p-5 sm:p-6">
         <div class="flex items-center justify-between border-b border-slate-200 pb-3.5 mb-5">
           <div>
             <h2 id="form-heading" class="text-base font-extrabold text-slate-900 uppercase tracking-wide">
               Upload Operation Photo
             </h2>
-            <p class="text-xs text-slate-500 mt-0.5">Updates across all connected devices within 1 second</p>
+            <p class="text-xs text-slate-500 mt-0.5">Syncs across devices every 1 second</p>
           </div>
           <span id="edit-badge" class="hidden px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 text-xs font-bold">
             Editing Mode
@@ -197,7 +195,6 @@
         <form id="operation-form" onsubmit="saveDocument(event)" class="space-y-4">
           <input type="hidden" id="doc-id" value="" />
 
-          <!-- Buyer Name -->
           <div>
             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
               Buyer Name <span class="text-red-600">*</span>
@@ -208,7 +205,6 @@
             <div id="buyer-pills" class="flex flex-wrap gap-1.5 mt-2"></div>
           </div>
 
-          <!-- Style No / Code -->
           <div>
             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
               Style No. / Code <span class="text-red-600">*</span>
@@ -219,7 +215,6 @@
             <div id="style-pills" class="flex flex-wrap gap-1.5 mt-2"></div>
           </div>
 
-          <!-- Operation Name -->
           <div>
             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
               Operation Name <span class="text-red-600">*</span>
@@ -230,7 +225,6 @@
             <div id="operation-pills" class="flex flex-wrap gap-1.5 mt-2"></div>
           </div>
 
-          <!-- Original Photo Upload -->
           <div>
             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
               Operation Photo <span class="text-red-600">*</span>
@@ -254,9 +248,8 @@
             <input type="file" id="input-photo" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
           </div>
 
-          <!-- Action Buttons -->
           <div class="pt-2 flex flex-wrap items-center gap-3">
-            <button type="submit" id="save-submit-btn" class="flex-1 bg-teal-700 hover:bg-teal-800 text-white font-bold py-2.5 px-5 rounded-lg shadow-sm transition flex items-center justify-center gap-2 text-sm">
+            <button type="submit" class="flex-1 bg-teal-700 hover:bg-teal-800 text-white font-bold py-2.5 px-5 rounded-lg shadow-sm transition flex items-center justify-center gap-2 text-sm">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
               </svg>
@@ -270,7 +263,6 @@
         </form>
       </div>
 
-      <!-- Right Column: Pure Photo A4 Preview -->
       <div class="lg:col-span-7 bg-white rounded-xl border border-slate-300 shadow-sm p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3.5 mb-4">
           <div>
@@ -306,7 +298,6 @@
           </button>
         </div>
 
-        <!-- Pure Photo A4 Paper Container -->
         <div class="a4-sheet-wrapper">
           <div id="live-a4-paper" class="a4-paper portrait">
             <img id="live-val-photo" src="" alt="Operation Photo" class="hidden w-full h-full object-contain" />
@@ -324,7 +315,6 @@
     <!-- ==================== PAGE 2: SEARCH & ARCHIVE GALLERY ==================== -->
     <section id="page-search" class="hidden space-y-5">
       
-      <!-- Search & Filter Control Panel -->
       <div class="bg-white rounded-xl border border-slate-300 shadow-sm p-4 sm:p-5">
         <div class="flex flex-col md:flex-row gap-3">
           <div class="relative flex-1">
@@ -341,7 +331,6 @@
           </button>
         </div>
 
-        <!-- Buyer, Style & Operation Filters -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3">
           <div>
             <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Buyer</label>
@@ -366,7 +355,6 @@
         </div>
       </div>
 
-      <!-- Results Header -->
       <div class="flex items-center justify-between">
         <p id="results-count" class="text-xs font-bold uppercase tracking-wider text-slate-600">
           Showing 0 Operation Photos
@@ -376,14 +364,12 @@
         </button>
       </div>
 
-      <!-- Gallery Grid -->
       <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
-      <!-- Empty State -->
       <div id="empty-state" class="hidden bg-white rounded-xl border border-slate-300 p-12 text-center">
         <h3 class="text-base font-bold text-slate-800">No Photos Found</h3>
         <p class="text-xs text-slate-500 max-w-md mx-auto mt-1 mb-4">
-          Upload a photo in Page 1—it will appear here and across all devices within 1 second.
+          Upload a photo in Page 1—it syncs across devices every 1 second.
         </p>
         <button onclick="switchPage('upload')" class="px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shadow-sm transition">
           Go to Upload Page
@@ -460,11 +446,11 @@
 
       <div class="p-5 space-y-4 text-xs">
         <div class="border border-teal-200 bg-teal-50/70 rounded-xl p-3.5 space-y-2">
-          <label class="block font-extrabold text-teal-950">Shared Workspace Key (Same across all PCs & Mobiles)</label>
+          <label class="block font-extrabold text-teal-950">Shared Room Key (Same on all devices)</label>
           <input type="text" id="room-key-input" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono-code font-bold" />
-          <p class="text-teal-900">Any device using this same key syncs every 1 second automatically.</p>
+          <p class="text-teal-900">All devices with this key sync every 1 second automatically.</p>
           <button onclick="saveRoomKey()" class="w-full py-2 px-3 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-bold transition">
-            Apply Room Key & Sync Now
+            Save Room Key & Sync Now
           </button>
         </div>
 
@@ -491,13 +477,10 @@
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-lg border border-slate-700"></div>
 
   <script>
-    // ==================== INSTANT 1-SECOND MULTI-DEVICE SYNC ENGINE ====================
-    const DEFAULT_ROOM_KEY = 'outsource-operation-docs-live-v1';
-    const DB_NAME = 'OutsourceOperationPhotosLiveDB_v14';
+    // ==================== MULTI-BACKEND 1-SECOND LIVE SYNC ENGINE ====================
+    const DEFAULT_ROOM_KEY = 'outsource-op-docs-live-2026-room';
+    const DB_NAME = 'OutsourceOperationPhotosLiveDB_v15';
     const STORE_NAME = 'documents';
-
-    // Real-time key-value endpoint (supports instant cross-device GET & POST)
-    const LIVE_API_BASE = 'https://kvdb.io/api/v1';
 
     let db = null;
     let allDocuments = [];
@@ -505,7 +488,7 @@
     let liveOrientation = 'portrait';
     let modalOrientation = 'portrait';
     let activeModalDoc = null;
-    let lastCloudVersion = '';
+    let lastCloudTimestamp = 0;
     let isPushing = false;
     let pollTimer = null;
 
@@ -513,8 +496,13 @@
       return (localStorage.getItem('shared_room_key') || DEFAULT_ROOM_KEY).trim() || DEFAULT_ROOM_KEY;
     }
 
-    function getLiveEndpoint() {
-      return `${LIVE_API_BASE}/${encodeURIComponent(getRoomKey())}/docs`;
+    // Multiple live endpoints so if one is blocked or slow, another succeeds
+    function getEndpoints() {
+      const k = encodeURIComponent(getRoomKey());
+      return [
+        `https://kvdb.io/api/v1/${k}/docs`,
+        `https://api.restful-api.dev/objects/${k}`
+      ];
     }
 
     function setSyncStatus(label, ok = true) {
@@ -578,58 +566,107 @@
     async function pushDocumentsToLiveCloud(docsArray) {
       isPushing = true;
       setSyncStatus('Pushing...', true);
+      const ts = Date.now();
+      const packet = { updatedAt: ts, docs: docsArray };
+      let anySuccess = false;
+
+      // 1. Primary kvdb.io POST
       try {
-        const payload = JSON.stringify({
-          updatedAt: Date.now(),
-          docs: docsArray
-        });
-        const res = await fetch(getLiveEndpoint(), {
+        const res = await fetch(getEndpoints()[0], {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: payload,
+          body: JSON.stringify(packet),
           cache: 'no-store'
         });
-        if (!res.ok) throw new Error('Push failed');
-        lastCloudVersion = payload;
-        setSyncStatus('Live 1s', true);
-        return true;
-      } catch {
-        setSyncStatus('Offline', false);
-        return false;
-      } finally {
-        isPushing = false;
-      }
+        if (res.ok) {
+          anySuccess = true;
+          lastCloudTimestamp = ts;
+        }
+      } catch {}
+
+      // 2. Secondary restful-api.dev PUT/POST fallback
+      try {
+        const k = encodeURIComponent(getRoomKey());
+        const putRes = await fetch(`https://api.restful-api.dev/objects/${k}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: getRoomKey(), name: getRoomKey(), data: packet }),
+          cache: 'no-store'
+        });
+        if (putRes.ok) {
+          anySuccess = true;
+          lastCloudTimestamp = ts;
+        } else if (putRes.status === 404) {
+          const postRes = await fetch(`https://api.restful-api.dev/objects`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: getRoomKey(), name: getRoomKey(), data: packet }),
+            cache: 'no-store'
+          });
+          if (postRes.ok) {
+            anySuccess = true;
+            lastCloudTimestamp = ts;
+          }
+        }
+      } catch {}
+
+      isPushing = false;
+      setSyncStatus(anySuccess ? 'Live 1s' : 'Sync Retry', anySuccess);
+      return anySuccess;
     }
 
-    async function pollLiveCloudOnce() {
-      if (isPushing) return;
+    async function fetchLatestFromAnyBackend() {
+      // 1. Check kvdb.io
       try {
-        const res = await fetch(`${getLiveEndpoint()}?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) {
-          setSyncStatus('Live 1s', true);
-          return;
+        const res = await fetch(`${getEndpoints()[0]}?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.docs)) {
+            return { updatedAt: data.updatedAt || 0, docs: data.docs };
+          }
         }
-        const rawText = await res.text();
-        if (!rawText || rawText === lastCloudVersion) {
-          setSyncStatus('Live 1s', true);
-          return;
-        }
+      } catch {}
 
-        const parsed = JSON.parse(rawText);
-        if (parsed && Array.isArray(parsed.docs)) {
-          lastCloudVersion = rawText;
-          await replaceLocalDocuments(parsed.docs);
-          setSyncStatus('Live 1s', true);
+      // 2. Check restful-api.dev
+      try {
+        const k = encodeURIComponent(getRoomKey());
+        const res = await fetch(`https://api.restful-api.dev/objects/${k}?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const obj = await res.json();
+          if (obj && obj.data && Array.isArray(obj.data.docs)) {
+            return { updatedAt: obj.data.updatedAt || 0, docs: obj.data.docs };
+          }
         }
-      } catch {
-        // Keep silent during background 1s poll
+      } catch {}
+
+      return null;
+    }
+
+    async function pollLiveCloudOnce(forceApply = false) {
+      if (isPushing) return;
+      const remote = await fetchLatestFromAnyBackend();
+      if (!remote) {
+        setSyncStatus('Live 1s', true);
+        return;
       }
+
+      if (forceApply || remote.updatedAt > lastCloudTimestamp) {
+        lastCloudTimestamp = remote.updatedAt;
+        await replaceLocalDocuments(remote.docs);
+      }
+      setSyncStatus('Live 1s', true);
+    }
+
+    async function forceSyncNow() {
+      setSyncStatus('Syncing...', true);
+      await pollLiveCloudOnce(true);
+      showToast(`Synced ${allDocuments.length} photos`);
     }
 
     function startOneSecondLiveSync() {
       if (pollTimer) clearInterval(pollTimer);
-      pollLiveCloudOnce();
-      pollTimer = setInterval(pollLiveCloudOnce, 1000);
+      pollLiveCloudOnce(true);
+      pollTimer = setInterval(() => pollLiveCloudOnce(false), 1000);
     }
 
     // ==================== PAGE NAVIGATION ====================
@@ -660,7 +697,7 @@
         reader.onload = (e) => {
           const img = new Image();
           img.onload = () => {
-            const maxDim = 1500;
+            const maxDim = 1400;
             let w = img.width;
             let h = img.height;
             if (w > maxDim || h > maxDim) {
@@ -677,7 +714,7 @@
             canvas.height = h;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', 0.85));
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
           };
           img.src = e.target.result;
         };
@@ -763,7 +800,7 @@
       resetForm();
 
       const ok = await pushDocumentsToLiveCloud(allDocuments);
-      showToast(ok ? 'Live updated on all devices!' : 'Saved locally (network retry in 1s)');
+      showToast(ok ? 'Live updated on all devices!' : 'Saved locally');
     }
 
     function resetForm() {
@@ -1018,14 +1055,14 @@
     async function saveRoomKey() {
       const key = document.getElementById('room-key-input').value.trim();
       if (!key) {
-        showToast('Enter a workspace key');
+        showToast('Enter a room key');
         return;
       }
       localStorage.setItem('shared_room_key', key);
-      lastCloudVersion = '';
-      await pollLiveCloudOnce();
+      lastCloudTimestamp = 0;
+      await pollLiveCloudOnce(true);
       closeRoomModal();
-      showToast('Workspace key updated & synced!');
+      showToast('Room key saved & synced!');
     }
 
     function exportJSON() {
